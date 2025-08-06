@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Website Builder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    .container {
+      background: #111;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+      max-width: 600px;
+      margin: auto;
+    }
+    a {
+      color: #00f0ff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #00f0ff;
+      border: none;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    #ai-builder {
+      display: none;
+      margin-top: 30px;
+    }
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to the AI Website Builder</h1>
+    <p>Complete <strong>all 5 tasks</strong> to unlock the AI that builds websites for you.</p>
+
+    <!-- CPA Locker (all 5 links) -->
+    <div id="cpa-locker">
+      <label><input type="checkbox" id="task1"> <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=68661" target="_blank">✅ Task 1</a></label><br><br>
+      <label><input type="checkbox" id="task2"> <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=70866" target="_blank">✅ Task 2</a></label><br><br>
+      <label><input type="checkbox" id="task3"> <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=70869" target="_blank">✅ Task 3</a></label><br><br>
+      <label><input type="checkbox" id="task4"> <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=70870" target="_blank">✅ Task 4</a></label><br><br>
+      <label><input type="checkbox" id="task5"> <a href="https://singingfiles.com/show.php?l=0&u=2434525&id=67273" target="_blank">✅ Task 5</a></label><br><br>
+
+      <button onclick="checkTasks()">I Completed All 5 Tasks</button>
+    </div>
+
+    <!-- AI Builder section (Gemini API code here) -->
+    <div id="ai-builder">
+      <h2>🎉 AI Website Builder Unlocked!</h2>
+      <div>
+        <script type="module">
+          import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
+
+          const genAI = new GoogleGenerativeAI("AIzaSyBtwn-xonf0MdG5xXXTgeGbCd32sxejCXM");
+
+          async function run() {
+            const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+            const result = await model.generateContent(["Create a simple website for a bakery."]);
+            const response = await result.response;
+            const text = await response.text();
+
+            const div = document.createElement("div");
+            div.innerHTML = `<pre style='text-align:left;white-space:pre-wrap;'>${text}</pre>`;
+            document.getElementById("ai-builder").appendChild(div);
+          }
+
+          run();
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function checkTasks() {
+      const t1 = document.getElementById('task1').checked;
+      const t2 = document.getElementById('task2').checked;
+      const t3 = document.getElementById('task3').checked;
+      const t4 = document.getElementById('task4').checked;
+      const t5 = document.getElementById('task5').checked;
+
+      if (t1 && t2 && t3 && t4 && t5) {
+        document.getElementById("cpa-locker").style.display = "none";
+        document.getElementById("ai-builder").style.display = "block";
+      } else {
+        alert("Please complete all 5 tasks before unlocking the AI builder.");
+      }
+    }
+  </script>
+</body>
+</html>
